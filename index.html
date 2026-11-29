@@ -785,10 +785,10 @@ a:focus-visible,button:focus-visible,.year-scroll:focus-visible{outline:3px soli
 .hero-badge,.section-title span{text-transform:none;letter-spacing:0;font-size:1rem}
 .section-title span{color:var(--primary)}
 .logo-area{gap:12px}
-.logo-spin{height:104px;width:104px;border-radius:50%;animation:spin 14s linear infinite}
+.logo-spin{height:150px;width:150px;border-radius:50%;animation:spin 14s linear infinite}
 .logo-text{display:flex;flex-direction:column;line-height:1.15}
-.logo-text strong{font-size:1.7rem;color:var(--ink);font-weight:800}
-.logo-text small{font-size:.85rem;color:var(--primary);font-weight:600}
+.logo-text strong{font-size:2.5rem;color:var(--ink);font-weight:800}
+.logo-text small{font-size:1.2rem;color:var(--primary);font-weight:600}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.logo-spin{animation:none}.tab-page{animation:none}}
 nav a{padding:.6rem .5rem}
@@ -830,7 +830,7 @@ nav a{padding:.6rem .5rem}
 #yearTable th{background:var(--ink);color:#fff;padding:.35rem .1rem;font-weight:700;border:1px solid #fff}
 #yearTable td{border:1px solid #fff;height:24px;padding:0 3px;white-space:nowrap;color:var(--ink)}
 #yearTable td i{font-style:normal;display:inline-block;width:1.1em;font-weight:700;opacity:.7;margin-right:2px}
-#yearTable td.t{background:linear-gradient(90deg,#d50000 0 18%,#fff 18% 82%,var(--bi) 82%)}
+#yearTable td.r,#yearTable td.g,#yearTable td.y{background:linear-gradient(90deg,var(--l,#fff) 0 18%,#fff 18% 82%,var(--bi,#fff) 82%)}#yearTable td.r{--l:#d50000}
 #yearTable td.g{--bi:#0b8043}#yearTable td.y{--bi:#f6bf26}
 #yearTable td.off{background:#4285f4;color:#fff}
 #yearTable td.we{background:#E8ECF0;color:#6b7785}
@@ -849,8 +849,8 @@ nav a{padding:.6rem .5rem}
 @media (min-width:1051px){.avap-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){
  body{font-size:16px}
- .logo-spin{height:80px;width:80px}
- .logo-text strong{font-size:1.2rem}.logo-text small{font-size:.75rem}
+ .logo-spin{height:92px;width:92px}
+ .logo-text strong{font-size:1.6rem}.logo-text small{font-size:.95rem}.btn-header{order:2;flex:1 1 100%;text-align:center}header>div{gap:.6rem}
  .btn-header{padding:.55rem 1rem;font-size:.9rem}
  .hero{padding:2rem 1.1rem 2.5rem}
  .hero h1{font-size:2.1rem}.hero p{font-size:1.02rem}
@@ -886,6 +886,20 @@ nav a{padding:.6rem .5rem}
  body.print-year .ys-legend{margin-top:2mm;font-size:7.5pt;gap:1mm 6mm}
 }
 
+    header{position:static}
+.logo-area{gap:18px}
+.ys-note{font-size:.9rem;color:#4A5568;margin-top:.8rem}
+.print-block select{font:inherit;padding:.4rem .6rem;border-radius:8px;border:1px solid #cbd5e1}
+.bb-photo{display:block;width:100%;max-width:240px;height:auto;margin:0 auto 1.5rem;border-radius:16px;background:#fff;border:1px solid #E2E8F0}
+.fest-intro{background:#fff;border-radius:20px;padding:2rem;text-align:center;border:1px solid rgba(30,155,215,.2);max-width:860px;margin:0 auto 3rem}
+.fest-intro p{margin-bottom:1.2rem}
+.fest-title{color:var(--secondary);font-size:1.6rem;margin:0 0 1.2rem;text-align:center}
+.fest-feature{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start;margin-bottom:3rem}
+.poster-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1.5rem;margin-bottom:3rem}
+.fest-fig{margin:0}
+.fest-fig img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 10px 25px rgba(14,36,56,.18)}
+.fest-fig figcaption{text-align:center;font-weight:600;color:var(--secondary);margin-top:.7rem}
+@media (max-width:700px){.fest-feature{grid-template-columns:1fr}.fest-intro{padding:1.4rem}}
     </style>
 </head>
 <body>
@@ -896,7 +910,7 @@ nav a{padding:.6rem .5rem}
     <header>
         <div>
             <a href="#accueil" onclick="openTab('accueil');return false;" class="logo-area">
-                <img src="images/logo-ecole.png" alt="Logo Guitarissimo" class="logo-spin" width="104" height="104">
+                <img src="images/logo-ecole.png" alt="Logo Guitarissimo" class="logo-spin" width="150" height="150">
                 <span class="logo-text"><strong>Guitarissimo</strong><small>Cours de guitare et ukulélé</small></span>
             </a>
             <nav id="main-nav">
@@ -905,6 +919,7 @@ nav a{padding:.6rem .5rem}
                 <a href="#tarifs" onclick="openTab('tarifs');return false;" data-tab="tarifs">Tarifs</a>
                 <a href="#calendrier" onclick="openTab('calendrier');return false;" data-tab="calendrier">Calendrier</a>
                 <a href="#reglages" onclick="openTab('reglages');return false;" data-tab="reglages">Réglages instruments</a>
+                <a href="#festival" onclick="openTab('festival');return false;" data-tab="festival">Festival</a>
                 <a href="#avis" onclick="openTab('avis');return false;" data-tab="avis">Avis</a>
                 <a href="#reseaux" onclick="openTab('reseaux');return false;" data-tab="reseaux">Suivez moi</a>
             </nav>
@@ -1075,10 +1090,12 @@ nav a{padding:.6rem .5rem}
                 <div class="print-block no-print">
                     <h3>Planning de l'année à imprimer</h3>
                     <p>Toute l'année sur une seule feuille A4 (paysage), avec les codes couleurs de chaque groupe d'élèves.</p>
+                    <p><label>Année scolaire : <select id="ysYear" onchange="showYear(+this.value)"></select></label></p>
                     <button type="button" class="btn-primary" onclick="printYear()">🖨️ Imprimer le planning A4</button>
+                    <p class="ys-note" id="ysSource"></p>
                 </div>
                 <div id="yearSheet">
-                    <h3 class="ys-title">Guitarissimo – Planning des cours 2026-2027</h3>
+                    <h3 class="ys-title" id="ysTitle"></h3>
                     <div class="year-scroll" tabindex="0" aria-label="Planning annuel, faites défiler horizontalement"><table id="yearTable"></table></div>
                     <ul class="ys-legend">
                         <li><i class="sw sw-r"></i>Cours hebdomadaires (bande rouge)</li>
@@ -1156,6 +1173,33 @@ nav a{padding:.6rem .5rem}
             </section>
         </div>
         
+        <!--  FESTIVAL ROCKIN' TONIGHT -->
+        <div id="festival" class="tab-page">
+            <section class="section-padding">
+                <div class="section-title">
+                    <span>Le festival de Saint-Mathurin</span>
+                    <h2>Rockin' Tonight</h2>
+                </div>
+                <div class="fest-intro">
+                    <p>Rockin' Tonight est le festival organisé par l'association Guitarissimo Show, à la salle Bernard Roy de Saint-Mathurin. Depuis 2019, il réunit élèves, anciens élèves, groupes locaux, marché de créateurs, bar et restauration.</p>
+                    <a href="https://www.rockintonight.fr/" target="_blank" rel="noopener noreferrer" class="btn-primary">Aller sur rockintonight.fr</a>
+                </div>
+                <h3 class="fest-title">6e édition : 3 et 4 avril 2026</h3>
+                <div class="fest-feature">
+                    <figure class="fest-fig"><a href="images/festival-2026.jpg" target="_blank" rel="noopener"><img src="images/festival-2026.jpg" alt="Affiche Rockin' Tonight : Édition 2026 (3 et 4 avril)" loading="lazy"></a><figcaption>Édition 2026 (3 et 4 avril)</figcaption></figure>
+                    <figure class="fest-fig"><a href="images/presse-2026.jpg" target="_blank" rel="noopener"><img src="images/presse-2026.jpg" alt="Article du Sables Vendée Journal du 5 mars 2026 sur Rockin' Tonight" loading="lazy"></a><figcaption>Sables Vendée Journal, 5 mars 2026</figcaption></figure>
+                </div>
+                <h3 class="fest-title">Les éditions précédentes</h3>
+                <div class="poster-grid">
+                    <figure class="fest-fig"><a href="images/festival-2025.jpg" target="_blank" rel="noopener"><img src="images/festival-2025.jpg" alt="Affiche Rockin' Tonight : Édition 2025 (21 et 22 mars)" loading="lazy"></a><figcaption>Édition 2025 (21 et 22 mars)</figcaption></figure>
+                    <figure class="fest-fig"><a href="images/festival-2024.jpg" target="_blank" rel="noopener"><img src="images/festival-2024.jpg" alt="Affiche Rockin' Tonight : Édition 2024 (22 et 23 mars)" loading="lazy"></a><figcaption>Édition 2024 (22 et 23 mars)</figcaption></figure>
+                    <figure class="fest-fig"><a href="images/festival-2023.jpg" target="_blank" rel="noopener"><img src="images/festival-2023.jpg" alt="Affiche Rockin' Tonight : Édition 2023 (31 mars et 1er avril)" loading="lazy"></a><figcaption>Édition 2023 (31 mars et 1er avril)</figcaption></figure>
+                    <figure class="fest-fig"><a href="images/festival-2022.jpg" target="_blank" rel="noopener"><img src="images/festival-2022.jpg" alt="Affiche Rockin' Tonight : Édition 2022 (29 janvier)" loading="lazy"></a><figcaption>Édition 2022 (29 janvier)</figcaption></figure>
+                    <figure class="fest-fig"><a href="images/festival-2019.jpg" target="_blank" rel="noopener"><img src="images/festival-2019.jpg" alt="Affiche Rockin' Tonight : Édition 2019 (30 août)" loading="lazy"></a><figcaption>Édition 2019 (30 août)</figcaption></figure>
+                </div>
+            </section>
+        </div>
+
         <!--  6 : AVIS -->
         <div id="avis" class="tab-page">
             <section class="section-padding">
@@ -1219,10 +1263,10 @@ nav a{padding:.6rem .5rem}
                     <div class="social-card">
                         <div>
                             <div class="band--box">
-                                <span class="bb-badge" aria-hidden="true">B&amp;B</span>
+                                <img class="bb-photo" src="images/beats-and-the-beans.jpg" alt="Logo du groupe Beats &amp; the Beans" loading="lazy">
                             </div>
                             <h3>Beats &amp; the Beans</h3>
-                            <p>Découvrez mon groupe, écoutez nos morceaux sur toutes les plateformes !</p>
+                            <p>Beats &amp; the Beans, c'est mon groupe de musique : groove, soul et rhythm'n blues. Écoutez nos morceaux sur toutes les plateformes !</p>
                         </div>
                         <a href="https://li.sten.to/beatsandthebeans" target="_blank" rel="noopener noreferrer" class="btn-band">Écouter →</a>
                     </div>
@@ -1293,6 +1337,7 @@ nav a{padding:.6rem .5rem}
                     <li><a href="#cours" onclick="openTab('cours');return false;">Programme & Cours</a></li>
                     <li><a href="#tarifs" onclick="openTab('tarifs');return false;">Tarifs</a></li>
                     <li><a href="#calendrier" onclick="openTab('calendrier');return false;">Calendrier</a></li>
+                    <li><a href="#festival" onclick="openTab('festival');return false;">Festival Rockin' Tonight</a></li>
                     <li><a href="#avis" onclick="openTab('avis');return false;">Avis</a></li>
                     <li><a href="#cgs" onclick="openTab('cgs');return false;">Conditions Générales</a></li>
                 </ul>
@@ -1320,48 +1365,101 @@ nav a{padding:.6rem .5rem}
 
     <!-- SCRIPT DE GESTION DES ONGLETS -->
     <script>
-        // ==== PLANNING ANNUEL : à adapter chaque année (dates en [année, mois, jour]) ====
+                // ==== PLANNING ANNUEL ====
+        // Pour lire vos 4 Google Agendas : collez ici une clé API Google (Calendar API activée). Sinon, le planning est calculé avec PLAN ci-dessous.
+        const GCAL_API_KEY = '';
+        const CALS = {
+            rouge: 'c5b4d796fc4793463b4e6652834ca728fe1cfd49a7096b92ae0f1cf302bbff83@group.calendar.google.com', // cours hebdomadaires
+            vert:  '35ec9cd2496bcbb1e8e1355bfbaa61ebdf2f98d06af9b23e2d4139928cbe1b50@group.calendar.google.com', // semaines vertes
+            jaune: '0b0fe4aca87810eb80a903f94c0fdda509c96faa0fc6bdd8d1272c85dc356433@group.calendar.google.com', // semaines jaunes
+            ferme: '94eeda4de3bd597f86febbe60371e08c6f6bbab6ed6b5f4833b8f1083c3458b3@group.calendar.google.com'  // école fermée
+        };
+        // Plan B (2026-2027), dates [année, mois, jour] :
         const PLAN = {
-            debut: [2026, 9, 7],            // premier jour de cours
-            fin: [2027, 6, 25],             // dernier jour de cours
-            semaineVerte: [2026, 9, 7],     // lundi d'une "semaine verte" (la semaine suivante est jaune, etc.)
-            vacances: [                     // zone B (inclus) : Toussaint, Noël, hiver, printemps, pont de l'Ascension
-                [[2026,10,17],[2026,11,1]], [[2026,12,19],[2027,1,3]],
-                [[2027,2,20],[2027,3,7]], [[2027,4,17],[2027,5,2]], [[2027,5,7],[2027,5,7]]
-            ]
+            debut: [2026, 9, 7], fin: [2027, 6, 25], semaineVerte: [2026, 9, 7],
+            vacances: [[[2026,10,17],[2026,11,1]], [[2026,12,19],[2027,1,3]], [[2027,2,20],[2027,3,7]], [[2027,4,17],[2027,5,2]], [[2027,5,7],[2027,5,7]]]
         };
         const D = a => new Date(a[0], a[1] - 1, a[2]);
         const key = d => d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
+        const day0 = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
         function paques(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return new Date(y,mo-1,da);}
         function feries(y){const s=new Set(),p=paques(y);[[1,1],[5,1],[5,8],[7,14],[8,15],[11,1],[11,11],[12,25]].forEach(x=>s.add(key(new Date(y,x[0]-1,x[1]))));[1,39,50].forEach(n=>s.add(key(new Date(y,p.getMonth(),p.getDate()+n))));return s;}
-        function buildYear(){
-            const t=document.getElementById('yearTable'); if(!t) return;
-            const mois=['Sept.','Oct.','Nov.','Déc.','Janv.','Févr.','Mars','Avril','Mai','Juin','Juil.','Août'];
-            const y0=PLAN.debut[0]-(PLAN.debut[1]<8?1:0), fer=new Set([...feries(y0),...feries(y0+1)]);
-            const deb=D(PLAN.debut), fin=D(PLAN.fin), sv=D(PLAN.semaineVerte), vac=PLAN.vacances.map(v=>[D(v[0]),D(v[1])]);
-            let h='<thead><tr>'+mois.map((m,i)=>'<th>'+m+' '+(y0+(i>=4?1:0))+'</th>').join('')+'</tr></thead><tbody>';
-            for(let j=1;j<=31;j++){
-                h+='<tr>';
-                for(let i=0;i<12;i++){
-                    const mi=(8+i)%12, yr=y0+(i>=4?1:0), dt=new Date(yr,mi,j);
-                    if(dt.getMonth()!==mi){h+='<td class="x"></td>';continue;}
-                    const wd=dt.getDay(), L='DLMMJVS'[wd];
-                    let c;
-                    if(wd===0||wd===6) c='we';
-                    else if(fer.has(key(dt))||dt<deb||dt>fin||vac.some(v=>dt>=v[0]&&dt<=v[1])) c='off';
-                    else {
-                        const lun=new Date(yr,mi,j-((wd+6)%7)), n=Math.round((lun-sv)/6048e5);
-                        c='t '+(((n%2)+2)%2===0?'g':'y');
-                    }
-                    h+='<td class="'+c+'"><i>'+L+'</i>'+j+'</td>';
-                }
-                h+='</tr>';
+        const newSets = () => ({rouge:new Set(), vert:new Set(), jaune:new Set(), ferme:new Set()});
+
+        function fallbackSets(y0){
+            if (y0 !== 2026) return null;
+            const s = newSets(), fer = new Set([...feries(y0), ...feries(y0+1)]);
+            const deb = D(PLAN.debut), fin = D(PLAN.fin), sv = D(PLAN.semaineVerte), vac = PLAN.vacances.map(v => [D(v[0]), D(v[1])]);
+            for (let d = new Date(y0,8,1); d < new Date(y0+1,8,1); d.setDate(d.getDate()+1)) {
+                const wd = d.getDay(); if (wd===0 || wd===6) continue;
+                const k = key(d);
+                if (fer.has(k) || d<deb || d>fin || vac.some(v => d>=v[0] && d<=v[1])) { s.ferme.add(k); continue; }
+                s.rouge.add(k);
+                const n = Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate()-((wd+6)%7)) - sv)/6048e5);
+                (((n%2)+2)%2===0 ? s.vert : s.jaune).add(k);
             }
-            t.innerHTML=h+'</tbody>';
+            return s;
+        }
+        async function loadEvents(y0){
+            const min = new Date(y0,8,1).toISOString(), max = new Date(y0+1,8,1).toISOString(), out = newSets();
+            await Promise.all(Object.keys(CALS).map(async name => {
+                let tok = '';
+                do {
+                    const u = 'https://www.googleapis.com/calendar/v3/calendars/' + encodeURIComponent(CALS[name]) + '/events?singleEvents=true&maxResults=2500&fields=nextPageToken,items(start,end)&timeMin=' + encodeURIComponent(min) + '&timeMax=' + encodeURIComponent(max) + '&key=' + GCAL_API_KEY + (tok ? '&pageToken=' + tok : '');
+                    const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status);
+                    const j = await r.json();
+                    (j.items || []).forEach(e => {
+                        let s, f;
+                        if (e.start.date) { const a = e.start.date.split('-'), b = e.end.date.split('-'); s = new Date(+a[0],+a[1]-1,+a[2]); f = new Date(+b[0],+b[1]-1,+b[2]); }
+                        else { const st = new Date(e.start.dateTime), en = new Date(e.end.dateTime); s = day0(st); f = day0(en); if (en > f) f.setDate(f.getDate()+1); if (f <= s) f = new Date(s.getFullYear(),s.getMonth(),s.getDate()+1); }
+                        for (const d = new Date(s); d < f; d.setDate(d.getDate()+1)) out[name].add(key(d));
+                    });
+                    tok = j.nextPageToken || '';
+                } while (tok);
+            }));
+            return out;
+        }
+        function renderYear(y0, S){
+            const mois = ['Sept.','Oct.','Nov.','Déc.','Janv.','Févr.','Mars','Avril','Mai','Juin','Juil.','Août'];
+            let h = '<thead><tr>' + mois.map((m,i) => '<th>' + m + ' ' + (y0+(i>=4?1:0)) + '</th>').join('') + '</tr></thead><tbody>';
+            for (let j = 1; j <= 31; j++) {
+                h += '<tr>';
+                for (let i = 0; i < 12; i++) {
+                    const mi = (8+i)%12, yr = y0+(i>=4?1:0), dt = new Date(yr,mi,j);
+                    if (dt.getMonth() !== mi) { h += '<td class="x"></td>'; continue; }
+                    const wd = dt.getDay(), k = key(dt); let c = '';
+                    if (S.ferme.has(k)) c = 'off';
+                    else {
+                        if (S.rouge.has(k)) c += 'r ';
+                        if (S.vert.has(k)) c += 'g'; else if (S.jaune.has(k)) c += 'y';
+                        if (!c.trim() && (wd===0 || wd===6)) c = 'we';
+                    }
+                    h += '<td class="' + c.trim() + '"><i>' + 'DLMMJVS'[wd] + '</i>' + j + '</td>';
+                }
+                h += '</tr>';
+            }
+            document.getElementById('yearTable').innerHTML = h + '</tbody>';
+        }
+        async function showYear(y0){
+            document.getElementById('ysTitle').textContent = 'Guitarissimo – Planning des cours ' + y0 + '-' + (y0+1);
+            const note = document.getElementById('ysSource'); let S = null, msg = '';
+            if (GCAL_API_KEY) {
+                note.textContent = 'Chargement de vos Google Agendas…';
+                try { S = await loadEvents(y0); msg = 'Données lues dans vos 4 Google Agendas.'; }
+                catch (e) { msg = 'Lecture de Google Agenda impossible (clé API invalide ou non autorisée), planning calculé automatiquement. '; }
+            } else msg = 'Planning calculé automatiquement : clé API Google non renseignée. ';
+            if (!S) { S = fallbackSets(y0); if (!S) { S = newSets(); msg += 'Aucune donnée pour cette année.'; } }
+            note.textContent = msg; renderYear(y0, S);
+        }
+        function initYear(){
+            const sel = document.getElementById('ysYear'); if (!sel) return;
+            const n = new Date(), y0 = n.getMonth() >= 6 ? n.getFullYear() : n.getFullYear()-1;
+            [y0-1, y0, y0+1].forEach(y => sel.add(new Option(y + '-' + (y+1), y, false, y === y0)));
+            showYear(y0);
         }
         function printYear(){
             document.body.classList.add('print-year');
-            window.addEventListener('afterprint',()=>document.body.classList.remove('print-year'),{once:true});
+            window.addEventListener('afterprint', () => document.body.classList.remove('print-year'), {once:true});
             window.print();
         }
 
@@ -1381,7 +1479,7 @@ nav a{padding:.6rem .5rem}
             const f = document.getElementById('gcal');
             if (f && !f.src) f.src = f.dataset.src + (window.innerWidth < 700 ? '&mode=AGENDA' : '');
         }
-        buildYear();
+        initYear();
         const start = location.hash.slice(1), el = document.getElementById(start);
         if (el && el.classList.contains('tab-page')) openTab(start);
 
