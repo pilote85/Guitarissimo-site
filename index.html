@@ -778,7 +778,7 @@
 :root{--orange:#F7941D;--ink:#0E2438;--sky:#2FB4E9}
 body{font-family:'Figtree',system-ui,sans-serif;font-size:17px;overflow-x:hidden}
 h1,h2,h3,.logo-text strong,.price,.btn-primary,.btn-header,.btn-cta{font-family:'Bricolage Grotesque','Figtree',sans-serif}
-nav a{font-family:'Inter','Figtree',system-ui,sans-serif;letter-spacing:.01em}
+nav a{font-family:'Inter','Figtree',system-ui,sans-serif}
 h1,h2,h3{text-wrap:balance}
 img{max-width:100%;height:auto}
 a:focus-visible,button:focus-visible,.year-scroll:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
@@ -786,7 +786,7 @@ a:focus-visible,button:focus-visible,.year-scroll:focus-visible{outline:3px soli
 .hero-badge,.section-title span{text-transform:none;letter-spacing:0;font-size:1rem}
 .section-title span{color:var(--primary)}
 .logo-area{gap:12px}
-.logo-spin{height:96px;width:96px;border-radius:50%;animation:spin 14s linear infinite}
+.logo-spin{height:64px;width:64px;border-radius:50%;animation:spin 14s linear infinite}
 .logo-text{display:flex;flex-direction:column;line-height:1.15}
 .logo-text strong{font-size:1.45rem;color:var(--ink);font-weight:800}
 .logo-text small{font-size:.85rem;color:var(--primary);font-weight:600}
@@ -840,7 +840,6 @@ nav a{padding:.6rem .5rem}
 .ys-legend li{display:flex;align-items:center;gap:.4rem}
 .sw{display:inline-block;width:22px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.2)}
 .sw-r{background:#d50000}.sw-g{background:#0b8043}.sw-y{background:#f6bf26}.sw-b{background:#4285f4}
-
 /* Mobile */
 @media (max-width:1050px){
  header{position:static}
@@ -851,7 +850,7 @@ nav a{padding:.6rem .5rem}
 @media (min-width:1051px){.avap-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){
  body{font-size:16px}
- .logo-spin{height:72px;width:72px}
+ .logo-spin{height:48px;width:48px}
  .logo-text strong{font-size:1.2rem}.logo-text small{font-size:.75rem}
  .btn-header{padding:.55rem 1rem;font-size:.9rem}
  .hero{padding:2rem 1.1rem 2.5rem}
@@ -888,18 +887,18 @@ nav a{padding:.6rem .5rem}
  body.print-year .ys-legend{margin-top:2mm;font-size:7.5pt;gap:1mm 6mm}
 }
 
-    /* Onglets sur 2 lignes */
-nav{display:grid;grid-template-columns:repeat(4,auto);gap:.2rem 1.4rem;justify-content:center;font-size:.92rem;font-weight:600;flex-wrap:initial}
-nav a{text-align:center;white-space:nowrap;padding:.45rem .3rem}
-/* Avis en bas de page */
-.avis-bas{background:var(--bg-light);padding:3rem 1.5rem 1rem;margin-top:2rem}
-.avis-bas-inner{max-width:1100px;margin:0 auto}
-.avis-bas .reviews-header-card{margin-bottom:1.5rem}
-.avis-bas+footer,main+.avis-bas+footer{margin-top:2rem}
+    
+/* Logo agrandi (sélecteur plus fort que .logo-area img) */
+header .logo-area img.logo-spin{height:110px;width:110px}
+header .logo-text strong{font-size:1.6rem}
+/* Onglets sur 2 lignes */
+header nav{display:grid;grid-template-columns:repeat(4,auto);gap:.2rem 1.4rem;justify-content:center;overflow:visible;flex-wrap:initial;font-size:.92rem}
+header nav a{text-align:center;white-space:nowrap;padding:.45rem .3rem}
 @media (max-width:1050px){
- nav{overflow:visible;order:3;width:100%;grid-template-columns:repeat(4,1fr);gap:.1rem .5rem;justify-content:stretch}
- nav a{font-size:.8rem;white-space:normal;line-height:1.25}
+ header nav{order:3;width:100%;grid-template-columns:repeat(4,1fr);gap:.1rem .5rem;justify-content:stretch}
+ header nav a{font-size:.8rem;white-space:normal;line-height:1.25}
 }
+@media (max-width:700px){header .logo-area img.logo-spin{height:76px;width:76px}header .logo-text strong{font-size:1.2rem}}
 </style>
 </head>
 <body>
@@ -910,17 +909,17 @@ nav a{text-align:center;white-space:nowrap;padding:.45rem .3rem}
     <header>
         <div>
             <a href="#accueil" onclick="openTab('accueil');return false;" class="logo-area">
-                <img src="images/logo-ecole.png" alt="Logo Guitarissimo" class="logo-spin" width="96" height="96">
+                <img src="images/logo-ecole_grand.png" alt="Logo Guitarissimo" class="logo-spin" width="120" height="120">
                 <span class="logo-text"><strong>Guitarissimo</strong><small>Cours de guitare et ukulélé</small></span>
             </a>
             <nav id="main-nav">
-                <a href="#accueil" onclick="openTab('accueil');return false;\" data-tab="accueil" class="active">Accueil</a>
-                <a href="#cours" onclick="openTab('cours');return false;\" data-tab="cours">Programme & Cours</a>
-                <a href="#tarifs" onclick="openTab('tarifs');return false;\" data-tab="tarifs">Tarifs</a>
-                <a href="#calendrier" onclick="openTab('calendrier');return false;\" data-tab="calendrier">Calendrier</a>
-                <a href="#reglages" onclick="openTab('reglages');return false;\" data-tab="reglages">Réglages instruments</a>
-                <a href="#avis-google" onclick="document.getElementById('avis-google').scrollIntoView({behavior:'smooth'});return false;">Avis</a>
-                <a href="#reseaux" onclick="openTab('reseaux');return false;\" data-tab="reseaux">Suivez moi</a>
+                <a href="#accueil" onclick="openTab('accueil');return false;" data-tab="accueil" class="active">Accueil</a>
+                <a href="#cours" onclick="openTab('cours');return false;" data-tab="cours">Programme & Cours</a>
+                <a href="#tarifs" onclick="openTab('tarifs');return false;" data-tab="tarifs">Tarifs</a>
+                <a href="#calendrier" onclick="openTab('calendrier');return false;" data-tab="calendrier">Calendrier</a>
+                <a href="#reglages" onclick="openTab('reglages');return false;" data-tab="reglages">Réglages instruments</a>
+                <a href="#avis" onclick="openTab('avis');return false;" data-tab="avis">Avis</a>
+                <a href="#reseaux" onclick="openTab('reseaux');return false;" data-tab="reseaux">Suivez moi</a>
             </nav>
             <a href="https://www.helloasso.com/associations/guitarissimo-show/adhesions/inscription-cours-de-ukulele-et-guitare" target="_blank" rel="noopener noreferrer" class="btn-header">S'inscrire</a>
         </div>
@@ -936,8 +935,8 @@ nav a{text-align:center;white-space:nowrap;padding:.45rem .3rem}
                         <h1>Faites vibrer votre passion avec <span>Guitarissimo</span></h1>
                         <p>Je vous propose des cours et des stages de guitare et ukulélé avec une pédagogie axée avant tout sur le plaisir. Guitarissimo est votre partenaire privilégié dans la musique, quel que soit votre âge ou votre style.</p>
                         <div class="hero-buttons">
-                            <a href="#cours" onclick="openTab('cours');return false;\" class="btn-primary">Découvrir les cours</a>
-                            <a href="#tarifs" onclick="openTab('tarifs');return false;\" class="btn-outline">Voir les tarifs</a>
+                            <a href="#cours" onclick="openTab('cours');return false;" class="btn-primary">Découvrir les cours</a>
+                            <a href="#tarifs" onclick="openTab('tarifs');return false;" class="btn-outline">Voir les tarifs</a>
                         </div>
                     </div>
                     <div class="hero-image">
@@ -966,7 +965,7 @@ nav a{text-align:center;white-space:nowrap;padding:.45rem .3rem}
                         <div class="course-content">
                             <h3>Cours de Guitare & Ukulélé</h3>
                             <p>Acoustique, folk, électrique ou ukulélé. Plusieurs formules de cours individuels sont possibles (différentes durées et fréquences) afin que chacun trouve un apprentissage parfaitement adapté à son rythme.</p>
-                            <a href="#tarifs" onclick="openTab('tarifs');return false;\" style="color: var(--primary); font-weight: 700; cursor: pointer;">Voir les formules et tarifs →</a>
+                            <a href="#tarifs" onclick="openTab('tarifs');return false;" style="color: var(--primary); font-weight: 700; cursor: pointer;">Voir les formules et tarifs →</a>
                         </div>
                     </div>
 
@@ -976,7 +975,7 @@ nav a{text-align:center;white-space:nowrap;padding:.45rem .3rem}
                         <div class="course-content">
                             <h3>Ateliers, Stages & Rockin' Tonight</h3>
                             <p>Je propose des ateliers musicaux et des stages organisés pendant les vacances scolaires (hiver, printemps, juillet). Du matériel peut être mis à votre disposition durant les stages. Retrouvez aussi nos projets et moments forts avec le festival <strong>Rockin' Tonight</strong> !</p>
-                            <a href="#calendrier" onclick="openTab('calendrier');return false;\" style="color: var(--primary); font-weight: 700; cursor: pointer;">Consulter le calendrier →</a>
+                            <a href="#calendrier" onclick="openTab('calendrier');return false;" style="color: var(--primary); font-weight: 700; cursor: pointer;">Consulter le calendrier →</a>
                         </div>
                     </div>
                 </div>
@@ -1170,6 +1169,24 @@ nav a{text-align:center;white-space:nowrap;padding:.45rem .3rem}
             </section>
         </div>
         
+        <!--  6 : AVIS -->
+        <div id="avis" class="tab-page">
+            <section class="section-padding">
+                <div class="section-title">
+                    <span>Témoignages</span>
+                    <h2>Avis Google</h2>
+                </div>
+                <div class="reviews-header-card">
+                    <p style="max-width:34rem">Les avis de nos élèves et de leurs parents, directement depuis la fiche Google de Guitarissimo.</p>
+                    <a href="https://g.page/r/Ccfa2M1p9NkiEAE/review" target="_blank" rel="noopener noreferrer" class="btn-primary">Laisser un avis Google</a>
+                </div>
+                <div class="gmap">
+                    <iframe title="Fiche Google de Guitarissimo : note et avis" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Guitarissimo+6+rue+de+l%27artisanat+85150+Saint-Mathurin&amp;output=embed"></iframe>
+                </div>
+                <!-- Pour afficher la liste complète des avis ici : créez un widget (Elfsight, Trustindex...) et collez son code à cet endroit -->
+            </section>
+        </div>
+
              <!-- ONGLET 7 : SUIVEZ-MOI (4 ÉLÉMENTS SUR UNE SEULE LIGNE) -->
         <div id="reseaux" class="tab-page">
             <section class="section-padding">
@@ -1270,23 +1287,6 @@ nav a{text-align:center;white-space:nowrap;padding:.45rem .3rem}
         </div>
     </main>
 
-    <!-- AVIS GOOGLE (affichés en bas de toutes les pages) -->
-    <section id="avis-google" class="avis-bas">
-        <div class="avis-bas-inner">
-            <div class="section-title">
-                <span>Témoignages</span>
-                <h2>Avis Google</h2>
-            </div>
-            <div class="reviews-header-card">
-                <p style="max-width:34rem">Les avis de nos élèves et de leurs parents, directement depuis la fiche Google de Guitarissimo.</p>
-                <a href="https://g.page/r/Ccfa2M1p9NkiEAE/review" target="_blank" rel="noopener noreferrer" class="btn-primary">Laisser un avis Google</a>
-            </div>
-            <div class="gmap">
-                <iframe title="Fiche Google de Guitarissimo : note et avis" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Guitarissimo+6+rue+de+l%27artisanat+85150+Saint-Mathurin&amp;output=embed"></iframe>
-            </div>
-        </div>
-    </section>
-
     <!-- PIED DE PAGE -->
     <footer>
         <div class="footer-container">
@@ -1294,27 +1294,27 @@ nav a{text-align:center;white-space:nowrap;padding:.45rem .3rem}
                 <h3>Guitarissimo</h3>
                 <p>Association dédiée à l'enseignement de la guitare et du ukulélé dans une ambiance conviviale et passionnée.</p>
                 <div class="social-links">
-                    <a href="#reseaux" onclick="openTab('reseaux');return false;\">Facebook</a>
-                    <a href="#reseaux" onclick="openTab('reseaux');return false;\">Instagram</a>
-                    <a href="#reseaux" onclick="openTab('reseaux');return false;\">YouTube</a>
+                    <a href="#reseaux" onclick="openTab('reseaux');return false;">Facebook</a>
+                    <a href="#reseaux" onclick="openTab('reseaux');return false;">Instagram</a>
+                    <a href="#reseaux" onclick="openTab('reseaux');return false;">YouTube</a>
                 </div>
             </div>
             <div class="footer-col">
                 <h3>Navigation</h3>
                 <ul>
-                    <li><a href="#accueil" onclick="openTab('accueil');return false;\">Accueil</a></li>
-                    <li><a href="#cours" onclick="openTab('cours');return false;\">Programme & Cours</a></li>
-                    <li><a href="#tarifs" onclick="openTab('tarifs');return false;\">Tarifs</a></li>
-                    <li><a href="#calendrier" onclick="openTab('calendrier');return false;\">Calendrier</a></li>
-                    <li><a href="#avis-google" onclick="document.getElementById('avis-google').scrollIntoView({behavior:'smooth'});return false;">Avis</a></li>
-                    <li><a href="#cgs" onclick="openTab('cgs');return false;\">Conditions Générales</a></li>
+                    <li><a href="#accueil" onclick="openTab('accueil');return false;">Accueil</a></li>
+                    <li><a href="#cours" onclick="openTab('cours');return false;">Programme & Cours</a></li>
+                    <li><a href="#tarifs" onclick="openTab('tarifs');return false;">Tarifs</a></li>
+                    <li><a href="#calendrier" onclick="openTab('calendrier');return false;">Calendrier</a></li>
+                    <li><a href="#avis" onclick="openTab('avis');return false;">Avis</a></li>
+                    <li><a href="#cgs" onclick="openTab('cgs');return false;">Conditions Générales</a></li>
                 </ul>
             </div>
             <div class="footer-col">
  <h3>Contact & Accès</h3>
 <p>Une question ? Contactez-nous directement :</p>
                 <p>
-                    📍 <a href="https://maps.app.goo.gl/i6W7AWc9ug1p6mc66" target="_blank" rel="noopener noreferrer" class="contact-link"><strong>6 rue de l'artisanat - ZA Les Biottières</strong><br>85150 Saint Mathurin</a>
+                    📍 <a href="https://maps.app.goo.gl/i6W7AWc9ug1p6mc66" target="_blank" rel="noopener noreferrer" class="contact-link"><strong>6 rue de l'artisanat</strong><br><strong>ZA Les Biottières</strong><br>85150 Saint Mathurin</a>
                 </p>
                 <p>
                     💬 <a href="https://wa.me/33620208108?text=Bonjour,%20je%20souhaite%20des%20informations%20sur%20les%20cours%20de%20musique." target="_blank" rel="noopener noreferrer" class="contact-link">06 20 20 81 08 (WhatsApp)</a>
