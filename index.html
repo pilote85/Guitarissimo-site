@@ -901,6 +901,15 @@ header nav a{text-align:center;white-space:nowrap;padding:.45rem .3rem}
 @media (max-width:700px){header .logo-area img.logo-spin{height:76px;width:76px}header .logo-text strong{font-size:1.2rem}}
 
 .bb-logo{display:block;width:170px;max-width:100%;height:auto;margin:0 auto 1.2rem;mix-blend-mode:multiply}
+.fest-intro{background:#fff;border-radius:20px;padding:2rem;text-align:center;border:1px solid rgba(30,155,215,.2);max-width:860px;margin:0 auto 3rem}
+.fest-intro p{margin-bottom:1.2rem}
+.fest-title{color:var(--secondary);font-size:1.6rem;margin:0 0 1.2rem;text-align:center}
+.fest-feature{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start;margin-bottom:3rem}
+.poster-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1.5rem;margin-bottom:3rem}
+.fest-fig{margin:0}
+.fest-fig img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 10px 25px rgba(14,36,56,.18)}
+.fest-fig figcaption{text-align:center;font-weight:600;color:var(--secondary);margin-top:.7rem}
+@media (max-width:700px){.fest-feature{grid-template-columns:1fr}.fest-intro{padding:1.4rem}}
 </style>
 </head>
 <body>
@@ -920,6 +929,7 @@ header nav a{text-align:center;white-space:nowrap;padding:.45rem .3rem}
                 <a href="#tarifs" onclick="openTab('tarifs');return false;" data-tab="tarifs">Tarifs</a>
                 <a href="#calendrier" onclick="openTab('calendrier');return false;" data-tab="calendrier">Calendrier</a>
                 <a href="#reglages" onclick="openTab('reglages');return false;" data-tab="reglages">Réglages instruments</a>
+                <a href="#festival" onclick="openTab('festival');return false;" data-tab="festival">Festival</a>
                 <a href="#avis" onclick="openTab('avis');return false;" data-tab="avis">Avis</a>
                 <a href="#reseaux" onclick="openTab('reseaux');return false;" data-tab="reseaux">Suivez moi</a>
             </nav>
@@ -1171,6 +1181,33 @@ header nav a{text-align:center;white-space:nowrap;padding:.45rem .3rem}
             </section>
         </div>
         
+        <!--  FESTIVAL ROCKIN' TONIGHT -->
+        <div id="festival" class="tab-page">
+            <section class="section-padding">
+                <div class="section-title">
+                    <span>Le festival de Saint-Mathurin</span>
+                    <h2>Rockin' Tonight</h2>
+                </div>
+                <div class="fest-intro">
+                    <p>Rockin' Tonight est le festival organisé par l'association Guitarissimo Show, à la salle Bernard Roy de Saint-Mathurin. Depuis 2019, il réunit élèves, anciens élèves, groupes locaux, marché de créateurs, bar et restauration.</p>
+                    <a href="https://www.rockintonight.fr/" target="_blank" rel="noopener noreferrer" class="btn-primary">Aller sur rockintonight.fr</a>
+                </div>
+                <h3 class="fest-title">6e édition : 3 et 4 avril 2026</h3>
+                <div class="fest-feature">
+                    <figure class="fest-fig"><a href="images/festival-2026.jpg" target="_blank" rel="noopener"><img src="images/festival-2026.jpg" alt="Affiche Rockin' Tonight : Édition 2026 (3 et 4 avril)" loading="lazy"></a><figcaption>Édition 2026 (3 et 4 avril)</figcaption></figure>
+                    <figure class="fest-fig"><a href="images/presse-2026.jpg" target="_blank" rel="noopener"><img src="images/presse-2026.jpg" alt="Article du Sables Vendée Journal du 5 mars 2026 sur Rockin' Tonight" loading="lazy"></a><figcaption>Sables Vendée Journal, 5 mars 2026</figcaption></figure>
+                </div>
+                <h3 class="fest-title">Les éditions précédentes</h3>
+                <div class="poster-grid">
+                    <figure class="fest-fig"><a href="images/festival-2025.jpg" target="_blank" rel="noopener"><img src="images/festival-2025.jpg" alt="Affiche Rockin' Tonight : Édition 2025 (21 et 22 mars)" loading="lazy"></a><figcaption>Édition 2025 (21 et 22 mars)</figcaption></figure>
+                    <figure class="fest-fig"><a href="images/festival-2024.jpg" target="_blank" rel="noopener"><img src="images/festival-2024.jpg" alt="Affiche Rockin' Tonight : Édition 2024 (22 et 23 mars)" loading="lazy"></a><figcaption>Édition 2024 (22 et 23 mars)</figcaption></figure>
+                    <figure class="fest-fig"><a href="images/festival-2023.jpg" target="_blank" rel="noopener"><img src="images/festival-2023.jpg" alt="Affiche Rockin' Tonight : Édition 2023 (31 mars et 1er avril)" loading="lazy"></a><figcaption>Édition 2023 (31 mars et 1er avril)</figcaption></figure>
+                    <figure class="fest-fig"><a href="images/festival-2022.jpg" target="_blank" rel="noopener"><img src="images/festival-2022.jpg" alt="Affiche Rockin' Tonight : Édition 2022 (29 janvier)" loading="lazy"></a><figcaption>Édition 2022 (29 janvier)</figcaption></figure>
+                    <figure class="fest-fig"><a href="images/festival-2019.jpg" target="_blank" rel="noopener"><img src="images/festival-2019.jpg" alt="Affiche Rockin' Tonight : Édition 2019 (30 août)" loading="lazy"></a><figcaption>Édition 2019 (30 août)</figcaption></figure>
+                </div>
+            </section>
+        </div>
+
         <!--  6 : AVIS -->
         <div id="avis" class="tab-page">
             <section class="section-padding">
@@ -1308,6 +1345,7 @@ header nav a{text-align:center;white-space:nowrap;padding:.45rem .3rem}
                     <li><a href="#cours" onclick="openTab('cours');return false;">Programme & Cours</a></li>
                     <li><a href="#tarifs" onclick="openTab('tarifs');return false;">Tarifs</a></li>
                     <li><a href="#calendrier" onclick="openTab('calendrier');return false;">Calendrier</a></li>
+                    <li><a href="#festival" onclick="openTab('festival');return false;">Festival Rockin' Tonight</a></li>
                     <li><a href="#avis" onclick="openTab('avis');return false;">Avis</a></li>
                     <li><a href="#cgs" onclick="openTab('cgs');return false;">Conditions Générales</a></li>
                 </ul>
